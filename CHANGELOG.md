@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.5.1 (12/11/2026)
+
+### Security
+
+- On .NET Framework 4.7.2 the SDK now requires `System.Text.Json` 10.0.16 or later (was 10.0.0). 10.0.0 through 10.0.15 have two high-severity denial-of-service vulnerabilities: [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) and [CVE-2026-136570](https://github.com/advisories/GHSA-mr7c-36pq-2g89). .NET 8, 9 and 10 apps use the runtime's own `System.Text.Json`, so the SDK cannot patch it there: install the .NET runtime update that fixes these CVEs.
+
 ## 0.5.0 (11/26/2026)
 
 ### Added

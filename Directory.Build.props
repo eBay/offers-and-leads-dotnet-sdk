@@ -4,14 +4,14 @@
     Kiota 1.22.0 and Microsoft.Extensions.DependencyInjection.Abstractions 6.0.0 are Kiota 1.22.0's
     own minimums. System.Text.Json (.NET Framework only; it is part of the runtime elsewhere) follows
     the Azure SDK rule of aligning .NET runtime libraries with the oldest supported .NET LTS, which is
-    .NET 10 from November 2026; 10.0.0 has no known advisories. NuGet restores the lowest version in
+    .NET 10 from November 2026; 10.0.16 fixes CVE-2026-128145 and CVE-2026-136570. NuGet restores the lowest version in
     a range, so a plain build and test run exercises these minimums; CI also tests the latest
     versions by overriding the properties (see .github/workflows/validate.yml).
   -->
   <PropertyGroup>
     <KiotaVersion Condition="'$(KiotaVersion)' == ''">1.22.0</KiotaVersion>
     <DependencyInjectionVersion Condition="'$(DependencyInjectionVersion)' == ''">6.0.0</DependencyInjectionVersion>
-    <SystemTextJsonVersion Condition="'$(SystemTextJsonVersion)' == ''">10.0.0</SystemTextJsonVersion>
+    <SystemTextJsonVersion Condition="'$(SystemTextJsonVersion)' == ''">10.0.16</SystemTextJsonVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(EBayLint)' == 'true'">
