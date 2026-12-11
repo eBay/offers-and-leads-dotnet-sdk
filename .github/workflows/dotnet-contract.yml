@@ -1,0 +1,86 @@
+name: Reusable .NET SDK contract regression
+
+on:
+  workflow_call:
+    inputs:
+      spec-directory:
+        description: Directory containing OpenAPI JSON specs
+        type: string
+        default: specs/openapi
+      graphql-operations:
+        description: Directory containing SDK GraphQL operations (defaults to graphql/operations beside the SDK project)
+        type: string
+        default: ''
+      graphql-schema:
+        description: Base GraphQL schema under specs (missing file skips GraphQL)
+        type: string
+        default: specs/eBay_Graph.graphqls
+      assembly:
+        description: Optional SDK assembly name (auto-discovered by default)
+        type: string
+        default: ''
+      client-class:
+        description: Optional public SDK facade class (auto-discovered by default)
+        type: string
+        default: ''
+      config-class:
+        description: Optional SDK configuration class (auto-discovered by default)
+        type: string
+        default: ''
+      base-urls:
+        description: Optional JSON mapping overriding inferred configuration base URL paths
+        type: string
+        default: '{}'
+      token-property:
+        description: Configuration property for the bearer token
+        type: string
+        default: AccessToken
+      include-errors:
+        description: Include declared 4xx responses
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: 10.0.x
+      - name: Discover SDK project
+        id: sdk-project
+        shell: bash
+        run: |
+          mapfile -d '' projects < <(find . \
+            \( -type d \( -name tests -o -name test -o -name samples -o -name examples -o -name tools -o -name bin -o -name obj \) -prune \) -o \
+            \( -type f -name '*.csproj' -print0 \))
+          if (( ${#projects[@]} != 1 )); then
+            printf 'Expected one SDK project outside test/tool directories; found %s: %s\n' "${#projects[@]}" "${projects[*]}" >&2
+            exit 1
+          fi
+          project=${projects[0]#./}
+          echo "path=$project" >> "$GITHUB_OUTPUT"
+          echo "graphql-operations=$(dirname "$project")/graphql/operations" >> "$GITHUB_OUTPUT"
+      - name: Run SDK contract tests
+        uses: ./.github/actions/contract-test
+        env:
+          CONTRACT_DOTNET_SDK_PROJECT: ${{ steps.sdk-project.outputs.path }}
+          CONTRACT_DOTNET_ASSEMBLY: ${{ inputs.assembly }}
+          CONTRACT_DOTNET_CLIENT_CLASS: ${{ inputs.client-class }}
+          CONTRACT_DOTNET_CONFIG_CLASS: ${{ inputs.config-class }}
+          CONTRACT_DOTNET_BASE_URLS: ${{ inputs.base-urls }}
+          CONTRACT_DOTNET_TOKEN_PROPERTY: ${{ inputs.token-property }}
+        with:
+          spec-directory: ${{ inputs.spec-directory }}
+          graphql-operations: ${{ inputs.graphql-operations || steps.sdk-project.outputs.graphql-operations }}
+          graphql-schema: ${{ inputs.graphql-schema }}
+          include-errors: ${{ inputs.include-errors }}
+          skip-bodyless-content-language: false
+          adapter-command: dotnet run --project "$CONTRACT_ACTION_PATH/../../../tools/contract-test/adapters/dotnet/ContractAdapter.csproj" -p:ContractSdkProject="$GITHUB_WORKSPACE/$CONTRACT_DOTNET_SDK_PROJECT"
