@@ -236,12 +236,13 @@ The `net472` build is a classic package that `packages.config` projects can use.
 | Microsoft.IO.RecyclableMemoryStream | 3.0.1 |
 | Microsoft.Extensions.DependencyInjection.Abstractions | 6.0.0 |
 | System.Diagnostics.DiagnosticSource, System.Net.Http.WinHttpHandler | 6.0.0 |
-| System.Text.Json, System.Text.Encodings.Web, System.IO.Pipelines, Microsoft.Bcl.AsyncInterfaces | 10.0.0 |
+| System.Text.Json, System.Text.Encodings.Web, System.IO.Pipelines, Microsoft.Bcl.AsyncInterfaces | 10.0.16 |
 | System.Runtime.CompilerServices.Unsafe | 6.1.2 |
 | System.Memory, System.Threading.Tasks.Extensions | 4.6.3 |
-| System.Buffers, System.Numerics.Vectors, System.ValueTuple | 4.6.1 |
+| System.Buffers, System.Numerics.Vectors | 4.6.1 |
+| System.ValueTuple | 4.6.2 |
 
-With these versions the app needs binding redirects for Microsoft.Bcl.AsyncInterfaces (10.0.0.0), System.Buffers (4.0.5.0), System.Memory (4.0.5.0), System.Runtime.CompilerServices.Unsafe (6.0.3.0), System.Text.Encodings.Web (10.0.0.0), System.Text.Json (10.0.0.0) and System.Threading.Tasks.Extensions (4.2.4.0). There must be no redirect for System.ValueTuple: .NET Framework 4.7.1+ provides it. Newer package versions work too and change the redirect versions.
+With these versions the app needs binding redirects for Microsoft.Bcl.AsyncInterfaces (10.0.0.16), System.Buffers (4.0.5.0), System.Memory (4.0.5.0), System.Runtime.CompilerServices.Unsafe (6.0.3.0), System.Text.Encodings.Web (10.0.0.16), System.Text.Json (10.0.0.16) and System.Threading.Tasks.Extensions (4.2.4.0). There must be no redirect for System.ValueTuple: .NET Framework 4.7.1+ provides it. Newer package versions work too and change the redirect versions.
 
 ## Development
 
