@@ -82,5 +82,4 @@ jobs:
           graphql-operations: ${{ inputs.graphql-operations || steps.sdk-project.outputs.graphql-operations }}
           graphql-schema: ${{ inputs.graphql-schema }}
           include-errors: ${{ inputs.include-errors }}
-          skip-bodyless-content-language: false
           adapter-command: dotnet run --project "$CONTRACT_ACTION_PATH/../../../tools/contract-test/adapters/dotnet/ContractAdapter.csproj" -p:ContractSdkProject="$GITHUB_WORKSPACE/$CONTRACT_DOTNET_SDK_PROJECT"
