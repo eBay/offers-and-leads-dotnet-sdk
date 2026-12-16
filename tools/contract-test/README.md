@@ -299,9 +299,11 @@ account .NET caller temporarily uses `@main` until this new workflow is
 published; then replace it with that commit SHA.
 
 The .NET workflow keeps `skip-bodyless-content-language: false`, so optional
-`Content-Language` headers on bodyless GET requests are tested and will fail
-until the .NET SDK transport sends them (eBay's Account V1 API reads
-`Content-Language` on GET requests for multi-locale marketplaces). Pass
+`Content-Language` headers on bodyless GET requests are tested (eBay's Account
+V1 API reads `Content-Language` on GET requests for multi-locale marketplaces).
+The adapter sends them through `RequestOptions`; the SDK's
+`ContentHeadersHandler` puts them on an empty request body because .NET only
+sends content headers with content. Pass
 `--skip-bodyless-content-language` locally only if you want to temporarily
 bypass that check; required `Content-Language` on bodyless GETs still fails
 fixture generation. Optional error cases also expose two Finances 401 responses
