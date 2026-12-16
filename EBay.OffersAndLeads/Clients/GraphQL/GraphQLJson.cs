@@ -104,7 +104,8 @@ internal static class GraphQLJson
 
     internal static void WriteBoolean(Utf8JsonWriter writer, bool value) => writer.WriteBooleanValue(value);
 
-    internal static void WriteDecimal(Utf8JsonWriter writer, decimal value) => writer.WriteNumberValue(value);
+    internal static void WriteDecimal(Utf8JsonWriter writer, decimal value) =>
+        writer.WriteStringValue(value.ToString(CultureInfo.InvariantCulture));
 
     // UTC is written with a "Z" suffix, other offsets as +hh:mm.
     internal static void WriteDateTimeOffset(Utf8JsonWriter writer, DateTimeOffset value) =>
