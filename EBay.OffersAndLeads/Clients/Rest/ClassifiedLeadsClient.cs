@@ -72,7 +72,7 @@ public sealed class ClassifiedLeadsClient
             {
                 cfg.Headers.TryAdd("Accept-Encoding", acceptEncoding);
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -114,6 +114,6 @@ public sealed class ClassifiedLeadsClient
             {
                 cfg.Headers.TryAdd("Accept-Encoding", acceptEncoding);
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 }

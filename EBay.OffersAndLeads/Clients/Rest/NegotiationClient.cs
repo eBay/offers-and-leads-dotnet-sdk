@@ -61,7 +61,7 @@ public sealed class NegotiationClient
                 cfg.QueryParameters.Offset = offset;
             }
             cfg.Headers.TryAdd("X-EBAY-C-MARKETPLACE-ID", xEBAYCMARKETPLACEID);
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -82,6 +82,6 @@ public sealed class NegotiationClient
             () => _kiota.Send_offer_to_interested_buyers.PostAsync(body, cfg =>
         {
             cfg.Headers.TryAdd("X-EBAY-C-MARKETPLACE-ID", xEBAYCMARKETPLACEID);
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 }

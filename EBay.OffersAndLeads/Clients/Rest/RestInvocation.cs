@@ -57,22 +57,56 @@ internal static class RestInvocation
         }
     }
 
+    internal static void ApplyHeaders<TQueryParameters>(
+        RequestConfiguration<TQueryParameters> requestConfig,
+        OffersAndLeadsConfiguration config,
+        RequestOptions? callOptions)
+        where TQueryParameters : class, new()
+        => ApplyHeaders(requestConfig.Headers, requestConfig.Options.Add, config, callOptions);
+
     internal static void ApplyHeaders(
+        RequestInformation requestInfo,
+        OffersAndLeadsConfiguration config,
+        RequestOptions? callOptions)
+        => ApplyHeaders(
+            requestInfo.Headers,
+            option => requestInfo.AddRequestOptions(new[] { option }),
+            config,
+            callOptions);
+
+    private static void ApplyHeaders(
         RequestHeaders headers,
+        Action<IRequestOption> addOption,
         OffersAndLeadsConfiguration config,
         RequestOptions? callOptions)
     {
+        // Content headers travel in ContentHeadersOption: Kiota would drop them from a request without a body.
+        var contentHeaders = new ContentHeadersOption();
         foreach (var header in config.DefaultRequestOptions.Headers)
         {
-            headers.TryAdd(header.Key, header.Value);
+            if (ContentHeadersOption.Carries(header.Key))
+            {
+                contentHeaders.Headers[header.Key] = header.Value;
+            }
+            else
+            {
+                headers.TryAdd(header.Key, header.Value);
+            }
         }
-        if (callOptions is null)
+        foreach (var header in callOptions?.Headers ?? new Dictionary<string, string>())
         {
-            return;
+            if (ContentHeadersOption.Carries(header.Key))
+            {
+                contentHeaders.Headers[header.Key] = header.Value;
+            }
+            else
+            {
+                headers[header.Key] = new[] { header.Value };
+            }
         }
-        foreach (var header in callOptions.Headers)
+        if (contentHeaders.Headers.Count > 0)
         {
-            headers[header.Key] = new[] { header.Value };
+            addOption(contentHeaders);
         }
     }
 
