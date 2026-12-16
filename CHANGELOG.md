@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.5.2 (12/16/2026)
+
+### Fixed
+
+- Offer amounts (`AmountInput.Value`) in `MakeOfferAsync` and `CounterOfferAsync` are now sent as JSON strings, such as `"25.00"`, as the GraphQL `Decimal` type specifies. They were sent as JSON numbers. Property types are unchanged (`decimal`).
+
 ## 0.5.1 (12/11/2026)
 
 ### Security
