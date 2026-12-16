@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.5.3 (12/16/2026)
+
+### Fixed
+
+- `Content-Language` and the other content headers (such as `Content-Disposition` and `Expires`) are now sent on requests without a body, such as `GET`, when you set them in `RequestOptions.Headers` or the configuration's default request options. They were dropped, because .NET only attaches content headers to a request body.
+
 ## 0.5.2 (12/16/2026)
 
 ### Fixed
