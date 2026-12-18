@@ -28,6 +28,8 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
         /// <summary>
         /// The **sellerNegotiationHistory** query can be used to retrieve the seller perspective of the user's negotiation history, such as negotiations on items a seller has listed. Upon success, this query returns the **latest offer per negotiation thread**, grouped by item and sorted by most-recent activity in descending order. The **SellerNegotiationHistoryInput** request object is required. With no **filters** included in this request object, information from the last 90 days will be returned for the seller. To further limit the result set, add optional **filters** to the request object.
         ///
+        /// **Note**: This query does not return the full history of offers and counter-offers within a negotiation thread. Only the latest offer is returned for each thread (in both `latestOffer` and `offers`).
+        ///
         /// **Note**: The following default filters will be applied if the **SellerNegotiationHistoryInput** object is omitted:
         /// - Time window: last `90 days` by most-recent activity
         /// - Status: `ACTIONABLE`
@@ -49,6 +51,8 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
 
         /// <summary>
         /// The **sellerNegotiationHistory** query can be used to retrieve the seller perspective of the user's negotiation history, such as negotiations on items a seller has listed. Upon success, this query returns the **latest offer per negotiation thread**, grouped by item and sorted by most-recent activity in descending order. The **SellerNegotiationHistoryInput** request object is required. With no **filters** included in this request object, information from the last 90 days will be returned for the seller. To further limit the result set, add optional **filters** to the request object.
+        ///
+        /// **Note**: This query does not return the full history of offers and counter-offers within a negotiation thread. Only the latest offer is returned for each thread (in both `latestOffer` and `offers`).
         ///
         /// **Note**: The following default filters will be applied if the **SellerNegotiationHistoryInput** object is omitted:
         /// - Time window: last `90 days` by most-recent activity
@@ -353,7 +357,7 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
     }
 
     /// <summary>
-    /// This type represents the complete negotiation conversation between participants. Each negotiation contains the full, chronological sequence of offers and counter-offers exchanged between buyer and seller.
+    /// This type represents a negotiation conversation between a buyer and a seller for an item or a bundle of items. The offers returned depend on the query used. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, each negotiation thread returns only its latest offer; the full chronological sequence of offers and counter-offers is not returned.
     /// </summary>
     public partial interface ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations
     {
@@ -362,17 +366,19 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
         /// </summary>
         public string NegotiationId { get; }
         /// <summary>
-        /// The list of all offers exchanged in this negotiation, ordered chronologically from oldest to newest. This field shows the full progression of the negotiation over time.
+        /// The list of offers returned for this negotiation. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, this list contains only the latest offer in the thread (the same offer returned in `latestOffer`); earlier offers and counter-offers in the thread are not returned.
+        ///
+        /// **Example**: If a thread consists of a buyer offer, a seller counteroffer, and a second buyer counteroffer, only the second buyer counteroffer is returned.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_Offers> Offers { get; }
         /// <summary>
-        /// This object provides details on the most recent offer.
+        /// This object provides details on the most recent offer in this negotiation thread. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, this is the offer that reflects the current state of the thread.
         /// </summary>
         public ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_LatestOffer LatestOffer { get; }
     }
 
     /// <summary>
-    /// This type represents the complete negotiation conversation between participants. Each negotiation contains the full, chronological sequence of offers and counter-offers exchanged between buyer and seller.
+    /// This type represents a negotiation conversation between a buyer and a seller for an item or a bundle of items. The offers returned depend on the query used. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, each negotiation thread returns only its latest offer; the full chronological sequence of offers and counter-offers is not returned.
     /// </summary>
     public partial interface ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_Negotiation : ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations
     {
@@ -390,7 +396,7 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
         /// </summary>
         public ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Item Item { get; }
         /// <summary>
-        /// This object specifies the list of negotiation threads for the item. Each negotiation exposes the latest offer per thread. Negotiations are ordered by most-recent activity in descending order.
+        /// This object specifies the list of negotiation threads for the item. Each negotiation exposes only the latest offer per thread (in both `latestOffer` and `offers`); earlier offers in the thread are not returned. Negotiations are ordered by most-recent activity in descending order.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations> Negotiations { get; }
     }
@@ -438,7 +444,7 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
     public partial interface ISellerNegotiationHistory_SellerNegotiationHistory_SellerNegotiationHistorySuccess : ISellerNegotiationHistory_SellerNegotiationHistory
     {
         /// <summary>
-        /// This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes list of negotiation threads associated with the item and the offers exchanged within each negotiation.
+        /// This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes the list of negotiation threads associated with the item. Each thread returns only its latest offer, not the full history of offers and counter-offers exchanged within the negotiation.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations> ItemNegotiations { get; }
         /// <summary>
@@ -1126,7 +1132,7 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
     }
 
     /// <summary>
-    /// This type represents the complete negotiation conversation between participants. Each negotiation contains the full, chronological sequence of offers and counter-offers exchanged between buyer and seller.
+    /// This type represents a negotiation conversation between a buyer and a seller for an item or a bundle of items. The offers returned depend on the query used. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, each negotiation thread returns only its latest offer; the full chronological sequence of offers and counter-offers is not returned.
     /// </summary>
     public partial class SellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_Negotiation : global::System.IEquatable<SellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_Negotiation>, ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_Negotiation
     {
@@ -1143,12 +1149,14 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
         public string NegotiationId { get; }
 
         /// <summary>
-        /// The list of all offers exchanged in this negotiation, ordered chronologically from oldest to newest. This field shows the full progression of the negotiation over time.
+        /// The list of offers returned for this negotiation. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, this list contains only the latest offer in the thread (the same offer returned in `latestOffer`); earlier offers and counter-offers in the thread are not returned.
+        ///
+        /// **Example**: If a thread consists of a buyer offer, a seller counteroffer, and a second buyer counteroffer, only the second buyer counteroffer is returned.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_Offers> Offers { get; }
 
         /// <summary>
-        /// This object provides details on the most recent offer.
+        /// This object provides details on the most recent offer in this negotiation thread. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, this is the offer that reflects the current state of the thread.
         /// </summary>
         public ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations_LatestOffer LatestOffer { get; }
 
@@ -1232,7 +1240,7 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
         public ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Item Item { get; }
 
         /// <summary>
-        /// This object specifies the list of negotiation threads for the item. Each negotiation exposes the latest offer per thread. Negotiations are ordered by most-recent activity in descending order.
+        /// This object specifies the list of negotiation threads for the item. Each negotiation exposes only the latest offer per thread (in both `latestOffer` and `offers`); earlier offers in the thread are not returned. Negotiations are ordered by most-recent activity in descending order.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations_Negotiations> Negotiations { get; }
 
@@ -1393,7 +1401,7 @@ namespace EBay.OffersAndLeads.Generated.GraphQL
         public string __typename { get; }
 
         /// <summary>
-        /// This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes list of negotiation threads associated with the item and the offers exchanged within each negotiation.
+        /// This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes the list of negotiation threads associated with the item. Each thread returns only its latest offer, not the full history of offers and counter-offers exchanged within the negotiation.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<ISellerNegotiationHistory_SellerNegotiationHistory_ItemNegotiations> ItemNegotiations { get; }
 
