@@ -7,7 +7,13 @@ Handle buyer offers and negotiations, send offers to interested buyers, and read
 
 ## Installation
 
-The package `EBay.OffersAndLeads` is not on nuget.org yet. Reference the project, or build the package and add it to a local feed:
+Install from [NuGet](https://www.nuget.org/packages/EBay.OffersAndLeads):
+
+```bash
+dotnet add package EBay.OffersAndLeads
+```
+
+Or build from source:
 
 ```bash
 dotnet pack EBay.OffersAndLeads -c Release -o artifacts/packages
